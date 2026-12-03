@@ -1,5 +1,5 @@
 substitutions:
-  config_version: 5.3.6
+  config_version: 5.3.8
   pm_2_5_scaling_factor: '1'
   pm_2_5_intercept: '0'
   co2_offset: '0'
@@ -14,7 +14,7 @@ esphome:
   name_add_mac_suffix: false
   project:
     name: mallocarray.airgradient
-    version: 5.3.6
+    version: 5.3.8
   min_version: 2025.5.0
   on_boot:
     - priority: 200.0
@@ -37,26 +37,28 @@ esphome:
                   method: POST
   build_path: build/ag-open-air-o-1pst
   platformio_options: {}
+  build_flags: []
   environment_variables: {}
   includes: []
   includes_c: []
   libraries: []
+  merge_warnings: true
   debug_scheduler: false
+  suspend_loop: false
   areas: []
   devices: []
 esp32:
   board: esp32-c3-devkitm-1
   framework:
     type: esp-idf
-    version: 5.5.2
-    sdkconfig_options: {}
-    log_level: ERROR
     advanced:
+      flash_chip: generic
       compiler_optimization: SIZE
       enable_idf_experimental_features: false
       enable_lwip_assert: true
       ignore_efuse_custom_mac: false
       ignore_efuse_mac_crc: false
+      sram1_as_iram: false
       enable_lwip_mdns_queries: true
       enable_lwip_bridge_interface: false
       enable_lwip_tcpip_core_locking: true
@@ -71,31 +73,42 @@ esp32:
       execute_from_psram: false
       loop_task_stack_size: 8192
       enable_ota_rollback: true
+      enable_ota_downgrade_protection: false
       use_full_certificate_bundle: false
       include_builtin_idf_components: []
+      enable_full_printf: false
       disable_debug_stubs: true
       disable_ocd_aware: true
       disable_usb_serial_jtag_secondary: true
       disable_dev_null_vfs: true
       disable_mbedtls_peer_cert: true
       disable_mbedtls_pkcs7: true
+      disable_mbedtls_tls: true
+      disable_mbedtls_tls_server: true
+      disable_mbedtls_tls_extras: true
       disable_regi2c_in_iram: true
+      adc_oneshot_in_iram: false
       disable_fatfs: true
+    version: 5.5.6
+    sdkconfig_options: {}
+    log_level: ERROR
     components: []
-    platform_version: https://github.com/pioarduino/platform-espressif32/releases/download/55.03.37/platform-espressif32.zip
-    source: pioarduino/framework-espidf@https://github.com/pioarduino/esp-idf/releases/download/v5.5.2/esp-idf-v5.5.2.tar.xz
   flash_size: 4MB
+  watchdog_timeout: 5s
   variant: ESP32C3
   cpu_frequency: 160MHZ
 logger:
   baud_rate: 115200
   tx_buffer_size: 512
   deassert_rts_dtr: false
+  boot_log_buffer_size: 0
+  boot_logs: {}
   task_log_buffer_size: 768
   hardware_uart: USB_SERIAL_JTAG
   level: DEBUG
   logs: {}
   runtime_tag_levels: false
+  boot_log_level: WARN
 uart:
   - rx_pin:
       number: 0
@@ -109,6 +122,7 @@ uart:
       ignore_pin_validation_error: false
       ignore_strapping_warning: false
       drive_strength: 20.0
+      hold_state: false
     tx_pin:
       number: 1
       mode:
@@ -121,6 +135,7 @@ uart:
       ignore_pin_validation_error: false
       ignore_strapping_warning: false
       drive_strength: 20.0
+      hold_state: false
     baud_rate: 9600
     id: senseair_co2_uart
     rx_buffer_size: 256
@@ -140,6 +155,7 @@ uart:
       ignore_pin_validation_error: false
       ignore_strapping_warning: false
       drive_strength: 20.0
+      hold_state: false
     tx_pin:
       number: 21
       mode:
@@ -152,6 +168,7 @@ uart:
       ignore_pin_validation_error: false
       ignore_strapping_warning: false
       drive_strength: 20.0
+      hold_state: false
     baud_rate: 9600
     id: pms5003_uart
     rx_buffer_size: 256
@@ -169,11 +186,16 @@ i2c:
 wifi:
   ap:
     ap_timeout: 90s
+    ap_mode: FALLBACK
   min_auth_mode: WPA2
   domain: .local
   reboot_timeout: 15min
   power_save_mode: LIGHT
-  fast_connect: false
+  fast_connect:
+    enabled: false
+    storage: flash
+  lease_cache:
+    enabled: false
   enable_btm: false
   enable_rrm: false
   passive_scan: false
@@ -351,7 +373,7 @@ sensor:
     uart_id: senseair_co2_uart
     update_interval: 60s
   - platform: sgp4x
-    voc:
+    voc_index:
       name: VOC Index
       id: voc
       algorithm_tuning:
@@ -365,14 +387,13 @@ sensor:
       force_update: false
       icon: mdi:radiator
       accuracy_decimals: 0
-      device_class: aqi
       state_class: measurement
-    nox:
+    nox_index:
       name: NOx Index
       id: nox
       algorithm_tuning:
         learning_time_offset_hours: 12
-        index_offset: 100
+        index_offset: 1
         learning_time_gain_hours: 12
         gating_max_duration_minutes: 720
         std_initial: 50
@@ -381,7 +402,6 @@ sensor:
       force_update: false
       icon: mdi:radiator
       accuracy_decimals: 0
-      device_class: aqi
       state_class: measurement
     compensation:
       temperature_source: temp
@@ -517,9 +537,10 @@ interval:
 http_request:
   verify_ssl: false
   watchdog_timeout: 30s
-  useragent: ESPHome/2026.2.2 (https://esphome.io)
+  useragent: ESPHome/2026.11.1 (https://esphome.io)
   follow_redirects: true
   redirect_limit: 3
+  max_concurrent_requests: 1
   timeout: 4500ms
   buffer_size_rx: 512
   buffer_size_tx: 512
@@ -538,6 +559,7 @@ output:
       inverted: false
       ignore_pin_validation_error: false
       drive_strength: 20.0
+      hold_state: false
 api:
   port: 6053
   reboot_timeout: 15min
@@ -546,13 +568,14 @@ api:
   homeassistant_services: false
   homeassistant_states: false
   listen_backlog: 4
-  max_connections: 8
+  max_connections: 5
   max_send_queue: 8
 ota:
   - platform: web_server
   - platform: esphome
     version: 2
     port: 3232
+    allow_partition_access: false
 dashboard_import:
   package_import_url: github://MallocArray/airgradient_esphome/airgradient-open-air-o-1pst.yaml
   import_full_config: false
