@@ -2,3 +2,4 @@ secrets.yaml
 desktop.ini
 .esphome/
 .venv/
+tests/downstream.*/

@@ -19,7 +19,9 @@ This fork of [MallocArray/airgradient_esphome](https://github.com/MallocArray/ai
   see [display font setup](configuration.md#display-font).
 - **Reproducible development tools** using uv and locked Python dependencies.
   `make lint` checks the lockfile, `make test` validates every main device
-  configuration, and `make fonts` regenerates the bundled font.
+  configuration, both in place and from a directory outside the repository
+  root as a downstream repo would use it, and `make fonts` regenerates the
+  bundled font.
 - **Automated maintenance** with CI configuration checks and Renovate dependency
   updates, including automatic merging of weekly lockfile maintenance.
 
