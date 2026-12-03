@@ -1,6 +1,8 @@
 
+# Font paths are relative to this file, so they also resolve when the package
+# is pulled with github:// from a config outside this repository.
 font:
-  - file: "fonts/Inter-SemiBold-ss01.ttf"
+  - file: "../fonts/Inter-SemiBold-ss01.ttf"
     id: inter_22
     size: 22
     glyphs: '!"%()+=,-_.:°0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz/µ³'

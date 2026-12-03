@@ -1,14 +1,16 @@
+# Font paths are relative to this file, so they also resolve when the package
+# is pulled with github:// from a config outside this repository.
 font:
-  - file: "fonts/IBM-EGA-8x14.ttf"
+  - file: "../fonts/IBM-EGA-8x14.ttf"
     id: ibm_ega
     # The 14-pixel glyphs occupy a 16-pixel bitmap strike.
     size: 16
     glyphs: '!"%()+=,-_.:°0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz/µ³'
-  - file: "fonts/ProFont-11.bdf"
+  - file: "../fonts/ProFont-11.bdf"
     id: profont_11
     size: 11
     glyphs: '!"%()+=,-_.:°0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz/µ³'
-  - file: "fonts/Inter-SemiBold-ss01.ttf"
+  - file: "../fonts/Inter-SemiBold-ss01.ttf"
     id: inter_20
     size: 20
     glyphs: '!"%()+=,-_.:°0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ abcdefghijklmnopqrstuvwxyz/µ³'

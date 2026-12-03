@@ -43,9 +43,11 @@ one pixel to align with adjacent lowercase letters. The font's TrueType containe
 uses a `.ttf` extension so ESPHome recognizes it. The upstream license files are
 included in `fonts`.
 
-When copying display packages into an ESPHome installation, also copy the
-`fonts` directory next to the main YAML file. Run `make fonts` to regenerate
-the bundled fonts from their verified upstream sources.
+Display packages load fonts from `../fonts/` relative to the package file, so
+when copying them into an ESPHome installation, keep the `packages` and `fonts`
+directories side by side (for example both next to the main YAML file). Run
+`make fonts` to regenerate the bundled fonts from their verified upstream
+sources.
 
 # Modification
 
